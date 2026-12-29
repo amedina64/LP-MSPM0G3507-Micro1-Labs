@@ -27,7 +27,6 @@
 
 #include "ti/devices/msp/m0p/mspm0g350x.h"
 #include "ti/driverlib/dl_common.h"
-#include "IndexMacros.h"
 
 #define TIMER_CLOCK_HZ 32000000  // Default clock after reset
 #define PWM_FREQ_HZ    1000      // 1 kHz, too fast for the eye to see flicker
@@ -54,7 +53,7 @@ void TIMG6_PWM_Init(uint32_t period, uint32_t highTicks)
     DL_Common_delayCycles(24);
 
     // Connect the pin to the timer: bit 7 = connected, bits 5-0 = pin function
-    IOMUX->SECCFG.PINCM[PB26INDEX] = 0x00000085; // Function 5 = TIMG6_C0 [red LED]
+    IOMUX->SECCFG.PINCM[IOMUX_PINCM57] = 0x00000085; // PB26, function 5 = TIMG6_C0 [red LED]
 
     // Set timer clock: 32 MHz / 1 / 1
     TIMG6->CLKSEL = 0x08;          // BUSCLK (32 MHz)
@@ -88,7 +87,7 @@ void TIMA1_PWM_Init(uint32_t period, uint32_t highTicks)
     DL_Common_delayCycles(24);
 
     // Connect the pin to the timer: bit 7 = connected, bits 5-0 = pin function
-    IOMUX->SECCFG.PINCM[PB27INDEX] = 0x00000086; // Function 6 = TIMA1_C1 [green LED]
+    IOMUX->SECCFG.PINCM[IOMUX_PINCM58] = 0x00000086; // PB27, function 6 = TIMA1_C1 [green LED]
 
     // Set timer clock: 32 MHz / 1 / 1
     TIMA1->CLKSEL = 0x08;          // BUSCLK (32 MHz)
