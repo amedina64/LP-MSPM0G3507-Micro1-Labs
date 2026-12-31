@@ -41,8 +41,10 @@ These timers are 16-bit, so `LOAD` can be at most 65,535. At 32 MHz the slowest 
 ## Notes
 
 - `CC` should be 1 to `LOAD` + 1 (`LOAD` + 1 is always on). At 0, "go high" and "go low" land on the same tick.
-- To use another pin, look it up in `IndexMacros.h`. The column (Mode2, Mode3, ...) is the function
-  number, and the PINCM value is `0x80` + that number.
+- To use another pin, look it up in the pin table of the [data sheet](../Resources/data%20sheet%20mspm0g3507.pdf)
+  (starts on page 12). The number in brackets after each signal, such as `TIMG6_C0 [5]`, is the function
+  number, and the PINCM value is `0x80` + that number. The table counts PINCM from 1 and the C array
+  counts from 0, so subtract 1 to get the index.
 - Timers do not all have the same clock. TIMG0 and TIMG8 are in a different power domain (PD0),
   so check their clock before reusing this math at higher CPU speeds.
 - TimerA also has extras for motor control, such as dead band and fault inputs. This example does not use them.
