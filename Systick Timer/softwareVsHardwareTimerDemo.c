@@ -1,6 +1,5 @@
 #include "ti/devices/msp/m0p/mspm0g350x.h"
 #include "ti/driverlib/dl_common.h"
-#include "IndexMacros.h"
 
 // Toggle blue and red LEDs with different timing intervals
 // Red LED toggles every second in main loop, blue LED toggles via interrupt every 2 seconds
@@ -28,8 +27,8 @@ int main(void)
     init_Ports();
 
     // Configure pins for output
-    IOMUX->SECCFG.PINCM[PA0INDEX] = 0x81;
-    IOMUX->SECCFG.PINCM[PB22INDEX] = 0x81;
+    IOMUX->SECCFG.PINCM[IOMUX_PINCM1] = 0x81;
+    IOMUX->SECCFG.PINCM[IOMUX_PINCM50] = 0x81;
     GPIOA->DOE31_0 |= (1 << RED_LED_PIN);
     GPIOB->DOE31_0 |= (1 << BLUE_LED_PIN);
 
