@@ -68,7 +68,7 @@ IOMUX->SECCFG.PINCM[39] = 0x00050081;
 | 5:0 | PF | 1 | Function 1, which is GPIO |
 
 SW2 (PB21) connects to ground when pressed, so it needs a pull-**up** instead. That swaps bit 16 for bit 17: `0x00060081`.
-For more practice, see [Hexadecimal Representation and Pin Configuration](../Prerequisites/Hexadecimal%20Representation%20and%20Pin%20Configuration).
+For more practice, see [Digital Design](../Prerequisites/Digital%20Design#reading-a-register-table).
 
 ![PINCM register from the Technical Reference Manual](../images/PINCM_TRM_1.png)
 

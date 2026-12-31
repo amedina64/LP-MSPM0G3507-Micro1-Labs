@@ -8,8 +8,8 @@ The examples are written in C for the [LP-MSPM0G3507 LaunchPad](https://www.ti.c
 New here? Start with the Prerequisites, then follow the topics in order.
 
 - [Prerequisites](Prerequisites)
-  - [Binary Operators](Prerequisites/Binary%20Operators)
-  - [Hexadecimal Representation and Pin Configuration](Prerequisites/Hexadecimal%20Representation%20and%20Pin%20Configuration)
+  - [C Programming Language](Prerequisites/C%20Programming%20Language)
+  - [Digital Design](Prerequisites/Digital%20Design)
 - [Resources](Resources) (reference manual, data sheet, LaunchPad guide, and Arm documents)
 
 | Topic | Demo | What it does |
