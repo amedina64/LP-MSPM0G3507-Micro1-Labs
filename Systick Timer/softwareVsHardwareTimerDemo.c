@@ -6,7 +6,7 @@
 
 #define RED_LED_PIN 0
 #define BLUE_LED_PIN 22
-#define SYSTICK_LOAD_VALUE 3200000
+#define SYSTICK_LOAD_VALUE (3200000 - 1)
 
 volatile uint8_t tics = 0;
 
@@ -36,7 +36,7 @@ int main(void)
 
     SysTick->CTRL = 0;
 	SysTick->VAL = 0;	
-	SysTick->LOAD = 3200000; // 3200000/32MHz - > 0.1s -> 100ms
+	SysTick->LOAD = SYSTICK_LOAD_VALUE; // 3200000/32MHz - > 0.1s -> 100ms
     SysTick->CTRL = 0x07;	// 1       1       1    ->  0x07, start timer
 
     // Set interrupt priority for SysTick (lowest priority)
