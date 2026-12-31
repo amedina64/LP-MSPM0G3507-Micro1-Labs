@@ -16,13 +16,13 @@ int main(void)
 
     /* 
         Bit     Field               Meaning if 1                            Meaning if 0
-        25      HiZ                 Output states are HiZ and low           Outputs states are high and low
+        25      HiZ                 Open-drain: 1 = HiZ, 0 = driven low     Push-pull: 1 = driven high, 0 = driven low
         20      DRV                 Output pins are high drive              Output pins are regular drive
         18      INENA               Input operation enabled                 Input operation disabled
         17      PIPU                Input: Pullup Resistor                  Input: No pullup resistor
         16      PIPD                Input: Pulldown Resistor                Input: No pulldown resistor
         7       PC                  Software connected to pin               Software is disconnected to pin
-        5:0     PF                                                          No digital function
+        5:0     PF                  Function select: 1 = GPIO               No digital function
     */
 
     // onboard leds
@@ -37,33 +37,38 @@ int main(void)
     IOMUX->SECCFG.PINCM[49] = 0x00100081; // PB22
 
     IOMUX->SECCFG.PINCM[48] = 0x00060081;         // PB21. Onboard switch 2. (SW2 is PULL-UP ONLY)
-    IOMUX->SECCFG.PINCM[39] = 0x00050081;         // PA18. Onboarad switch 1 (SW1 in PULL-UP configuration only)
-    GPIOA->DOE31_0 |= (1 << 0);                   // set doe register to enable peripheral (1 means using mode 1 or GPIO)
+    IOMUX->SECCFG.PINCM[39] = 0x00050081;         // PA18. Onboard switch 1. (SW1 is PULL-DOWN ONLY)
+
+    // Set both LEDs to off before enabling the outputs, so red doesn't blip at startup
+    GPIOA->DOUTSET31_0 = (1 << 0);                // PA0 high = red LED off (active-low)
+    GPIOB->DOUTCLR31_0 = (1 << 22);               // PB22 low = blue LED off (active-high)
+
+    // DOE enables the output driver for each pin (GPIO mode itself is set by PF = 1 in PINCM)
+    GPIOA->DOE31_0 |= (1 << 0);
     GPIOB->DOE31_0 |= (1 << 22);
 
     while (1)
     {
-        // Handle SW1 (pull-down, red LED)
+        // Handle SW1 (pull-down, reads 0 when released). Red LED is active-low
         if (!(GPIOA->DIN31_0 & (1 << 18)))
         {
-            GPIOA->DOUT31_0 |= (1 << 0);
+            GPIOA->DOUTSET31_0 = (1 << 0);        // released: red off
         }
         else
         {
-            GPIOA->DOUT31_0 &= ~(1 << 0);
+            GPIOA->DOUTCLR31_0 = (1 << 0);        // pressed: red on
         }
 
-        // Handle SW2 (pull-up, blue LED)
+        // Handle SW2 (pull-up, reads 0 when pressed). Blue LED is active-high
         if (!(GPIOB->DIN31_0 & (1 << 21)))
         {
-            GPIOB->DOUT31_0 |= (1 << 22);
+            GPIOB->DOUTSET31_0 = (1 << 22);       // pressed: blue on
         }
         else
         {
-            GPIOB->DOUT31_0 &= ~(1 << 22);
+            GPIOB->DOUTCLR31_0 = (1 << 22);       // released: blue off
         }
 
         DL_Common_delayCycles(300000);
     }
 }
-
